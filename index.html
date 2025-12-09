@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Tell Me What I Did Wrong</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      overflow-x: hidden;
+      background: #ffe6f2;
+    }
+
+    /* HEART ANIMATION */
+    .heart {
+      position: fixed;
+      bottom: -10px;
+      font-size: 20px;
+      color: #ff4d88;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-120vh) translateX(50px);
+        opacity: 0;
+      }
+    }
+
+    /* MAIN BOX */
+    .container {
+      background: white;
+      padding: 25px;
+      width: 90%;
+      max-width: 420px;
+      margin: 80px auto;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(255, 0, 100, 0.15);
+      position: relative;
+      z-index: 10;
+    }
+
+    h2 {
+      text-align: center;
+      color: #ff4d88;
+      margin-top: 0;
+    }
+
+    textarea {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #f7b0c8;
+      margin-top: 10px;
+      font-size: 15px;
+      background: #fff5fa;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      background: #ff4d88;
+      border: none;
+      color: white;
+      font-size: 16px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    button:hover {
+      background: #e23c76;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- FLOATING HEARTS SCRIPT -->
+  <script>
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.fontSize = (20 + Math.random() * 20) + "px";
+      heart.style.animationDuration = (4 + Math.random() * 3) + "s";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 7000);
+    }
+
+    setInterval(createHeart, 400);
+  </script>
+
+  <div class="container">
+    <h2>Hey... can you tell me what I did wrong? 💗</h2>
+    <p style="text-align:center;color:#b84d6b;">
+      I genuinely want to understand you better.
+    </p>
+
+    <form action="https://formsubmit.co/YOURMAIL" method="POST">
+      <input type="hidden" name="_subject" value="Her Response">
+      <input type="hidden" name="_captcha" value="false">
+
+      <!-- Redirect to thankyou page -->
+      <input type="hidden" name="_next" value="https://coderbott.github.io/angryidkkk/thankyou.html">
+
+      <textarea name="answer" placeholder="Write whatever you feel... I'm listening." required></textarea>
+
+      <button type="submit">Send</button>
+    </form>
+  </div>
+
+</body>
+</html>
